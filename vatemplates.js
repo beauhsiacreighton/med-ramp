@@ -1,5 +1,20 @@
 window.BUILT_IN_TEMPLATES = [
   {
+    "id": "tvf-injection-op-note",
+    "shorthand": ".TVFINJOP",
+    "title": "Microsuspension Direct Laryngoscopy with Vocal Fold Injection — Complete Op Note",
+    "noteType": "Op Note",
+    "subspecialty": "Laryngology",
+    "tags": [
+      "vocal fold injection",
+      "injection laryngoplasty",
+      "microlaryngoscopy",
+      "prolaryn",
+      "op note"
+    ],
+    "body": "COMPLETE OPERATIVE REPORT\n\nDate of Surgery: [___]\nSurgeon: Priya D. Krishna, M.D., M.S.\nResident surgeon(s) assisting / 1st Assist: [___]\nLevel of Involvement of Attending Surgeon: Dr. Priya D. Krishna was present for the entire case.\n\nAnesthesia Type: General endotracheal anesthesia\n\nPre-Operative Diagnosis: Hoarseness, dysphagia, aspiration risk\nPost-Operative Diagnosis: same\n\nOperation Performed: Microsuspension direct laryngoscopy with [bilateral/L/R] true vocal fold injection augmentation with Prolaryn Plus (CPT 31574, 31573)\n\nIndications: Patient with persistent hoarseness, dysphagia, and aspiration risk not amenable to mirror/office examination.\n\nFindings: Glottic insufficiency [with/without vocal fold atrophy or paresis], improved medialization post-injection\n\nProcedure: After informed consent was verified, the patient was examined in the preoperative holding area and received Decadron 20 mg. The patient was brought to the operating room, a time out was performed, and adequate general endotracheal anesthesia was induced. The bed was turned and the patient was placed in standard position for suspension laryngoscopy. An Aquaplast splint was placed over the maxillary dentition. A [Dedo/Lindholm/Zeitels] laryngoscope was inserted and suspended from the Mayo stand.\n\nZero- and 30-degree Hopkins rod telescopes were used for photodocumentation. Under 0-degree telescopic visualization, a [27G/25G] laryngeal injection needle was introduced through the laryngoscope into the [right/left] true vocal fold (TVF). Approximately [___] mL of [Prolaryn Plus/Prolaryn Gel] was injected into the midmembranous vocal fold just lateral to the thyroarytenoid muscle, resulting in excellent augmentation. [The identical procedure was carried out in the contralateral TVF with [___] mL of Prolaryn Plus into the paraglottic space.] Post-injection photodocumentation was performed. Laryngotracheal anesthetic (4% lidocaine) was instilled onto the endolarynx. The laryngoscope was removed and the procedure terminated. The patient tolerated the procedure well without complications.\n\nSpecimens Removed: None\nWound Classification: Clean-contaminated\nSkin Closure: None\nEstimated Blood Loss: <5 mL\nDrains or Packs: None\nComplications: None\nPrognosis: Good\nCondition/Disposition: Stable; observed for 1 hour in PDCU and discharged home without breathing difficulty"
+  },
+  {
     "id": "new-patient-general",
     "shorthand": ".NEWPTENT",
     "title": "New Patient — General ENT",
