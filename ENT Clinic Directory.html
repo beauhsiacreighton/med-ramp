@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ENT Clinic Directory</title>
+<meta name="claude:search" content="A searchable staff phone directory for an ENT clinic network. Type a person's name to see their extension, location, which providers a medical assistant supports, or which medical assistants cover a provider. Includes an in-page editor for updates. Looks like a clean, minimal contact lookup.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f5;--sf:#fff;--tx:#17201c;--mu:#667069;--ln:#dfe3df;--ac:#0b6e5a;--ac2:#e3f2ee;--wn:#a4561a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101513;--sf:#18201c;--tx:#e8eeea;--mu:#93a099;--ln:#2a352f;--ac:#52c7a8;--ac2:#1b3029;--wn:#e0a066;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101513;--sf:#18201c;--tx:#e8eeea;--mu:#93a099;--ln:#2a352f;--ac:#52c7a8;--ac2:#1b3029;--wn:#e0a066;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+h1{font-size:1.25rem;margin:0;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:.85rem;margin:2px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:6px 12px;font-size:.85rem}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.btn.danger{color:var(--wn)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.search{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0 10px}
+#q{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--tx)}
+#q:focus{outline:none;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:4px 11px;font-size:.82rem;color:var(--tx)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.chip.pv{background:var(--ac2);border-color:transparent;color:var(--ac)}
+.meta{color:var(--mu);font-size:.82rem;margin:10px 2px 6px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 15px;margin:0 0 9px}
+.card.prov{border-left:4px solid var(--ac)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h3{margin:0;font-size:1rem;font-weight:650}
+.role{color:var(--mu);font-size:.85rem}
+.ext{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.x{font-variant-numeric:tabular-nums;font-weight:650;border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:3px 9px;font-size:.95rem}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.85rem}
+.lbl{color:var(--mu)}
+.note{margin-top:7px;font-size:.82rem;color:var(--wn)}
+.ma{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:.92rem}
+.ma:first-of-type{margin-top:8px}
+.ma small{color:var(--mu);display:block}
+mark{background:var(--ac2);color:inherit;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--mu);padding:34px 10px}
+.tools{display:none;gap:8px;flex-wrap:wrap;margin:8px 0}
+body.edit .tools{display:flex}
+.ed{display:none;margin-top:8px}
+body.edit .ed{display:inline-block}
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--tx);width:min(480px,94vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-size:.82rem;color:var(--mu);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+textarea{min-height:200px;font:.78rem/1.4 ui-monospace,Menlo,monospace}
+.act{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:9px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>ENT clinic directory</h1><p class="sub" id="stat"></p></div>
+ <div style="display:flex;gap:6px"><button class="btn" id="tg" aria-pressed="false">Edit mode</button></div>
+</header>
+<div class="search"><input id="q" type="search" placeholder="Search a name, provider, role or extension" autocomplete="off" autofocus aria-label="Search directory"></div>
+<div class="chips" id="locs" role="group" aria-label="Filter by location"></div>
+<div class="tools">
+ <button class="btn pri" id="add">Add person</button>
+ <button class="btn" id="dat">Backup / restore data</button>
+</div>
+<div id="out" aria-live="polite"></div>
+</main>
+<dialog id="dlg"><div id="dbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+// ---- Data: loc | name | role | extensions | providers supported | note ----
+const LOC={F:["Anderson St (FMO)","11370 Anderson St, Ste 2100","909-558-2824","909-558-2405"],P:["Peds ENT","197 E Caroline, Ste 1100","",""],M:["Murrieta","28078 Baxter Rd, Ste 520, Murrieta CA 92563","","951-290-6566"],R:["Riverside Surgical ENT","4646 Brockton Ave, Ste 103","","909-651-9971"],C:["Rancho Cucamonga","8599 Haven Ave, Ste 210, 91730","","909-651-4676"],O:["OTL (Orange Tree)","1895 Orange Tree Ln, Ste 102","","909-558-2003"],H:["Riverside County Regional Medical Center","","951-486-4940","951-486-5150"],A:["Central & academic","","",""]};
+const RAW=[
+"F|Cindy Stangl|Section Manager|25147||",
+"F|Joel Guerra|Director|22836||",
+"F|Gabby Marqueda|MA lead|50515|Maxwell|",
+"F|Jerry Pacheco|MA|52543|Cory Ferguson|",
+"F|Sara Frausto|MA|50513|Alan Dao|",
+"F|Carla Sanchez|MA|50516|Choudhury|",
+"F|Chelsea G Beserril|MA|19497|Walker,Nguyen|",
+"F|Hansy Hernandez|MA|51342|Lee,Rauch|",
+"F|Ashley Jackson|MA|51323|Inman|",
+"F|Briana Moncada|LVN|24044|Inman|Take Inman urgent calls",
+"F|Kathy Monzon|MA|19711|Tang|",
+"F|Susana Ramos|PSR clinic supervisor|14809||",
+"F|Janean Thompson|Authorization coordinator|22475||",
+"F|Arianna Frazier|PSR|25191||",
+"F|Cory Ferguson|PA, adult head & neck|14984||",
+"F|Alan Dao|PA, otology|22825||",
+"F|Clem Rodriguez|Purchasing agent|22501||",
+"F|Francis Aguilar|MA|22825|Kidd,Lee,Peterson,Nguyen|Fax 909-558-2405",
+"F|Delila Ramirez|MA|51304|Choudhury,Xu,Walker,Maxwell|",
+"F|Kelsey Ecks|MA|22577|Inman,Tang|",
+"F|Doctors’ room|Room|24193,24197,24198,22189||Fax 909-558-2591",
+"F|Nurse’s station|Station|22853||",
+"P|Anahi V|Front desk PSR|53759||",
+"P|Gabby C|Front desk PSR|53773||",
+"P|Elizabeth Araiza|MA clinic supervisor|22508||",
+"P|Consuelo Rubio|MA|22517|Cornejo|",
+"P|Alyssa Gonzales|MA|22429|Peterson|",
+"P|Juanita Lopez|MA|22485||No providers listed on the sheet",
+"P|Laura Apolonio|MA|22503|Calaguas|",
+"P|Liz Araiza|MA|22487|O-Lee|",
+"P|Izhamar Contreras|MA, peds audiology|22398||",
+"P|Luamy Cornejo|NP, peds|22535||",
+"P|Peds nurse’s station|Station|53768||",
+"P|Kelley Pimentel|Surgery coordinator, peds|22384|O-Lee|Fax 909-558-2555",
+"P|Raquel Gomez|Surgery coordinator, peds|22708|Peterson,Calaguas|",
+"M|Maria Sandoval|Front desk PSR|56565||",
+"M|Morgan Stockbarger|MA lead|56317,50420|Inman,Simental,Smith,Derakhshan,Tang|",
+"M|Gesell Iglesias|MA|56316,50403|Krishna,Peterson,O-Lee,Maxwell,Calaguas|",
+"M|Doctors’ room|Room|56318,56320||",
+"R|Norma Hernandez|PSR|19970,19842||",
+"R|Adriana Bobadilla|Authorization coordinator|19970||",
+"R|Ingrid Trejo|MA|19975|Simental,Inman,Choudhury,Derakhshan,Crawley|",
+"R|Esperanza Lopez|MA|19974|Seiberling,Krishna,Walker,Maxwell,Tubbs|",
+"R|Stacy Carpenter|MA|19018|Smith,Church,Nguyen,Tang|",
+"R|Cindy Stangl|Section manager|25147,56315,19979||",
+"R|Doctors’ room|Room|19976,19973,19977,19978||",
+"C|Front desk|Front desk|28231||",
+"C|Doctors’ room|Room|28201,14832,14833||",
+"O|Christina Contreras|Referral assistant|28423||",
+"O|Stephanie Robledo|PSR|28400||",
+"O|Sabrina Rivera|PSR|28424||",
+"O|Aline Richardson|Authorization coordinator|28426||",
+"O|Britney Ferguson|Clinic supervisor, MA for Crawley|28414,19466|Crawley|",
+"O|Briana Bautista|MA lead|19465|Church|",
+"O|Jasmine Wade|MA|28401|Smith|",
+"O|Itzel Aispuro|MA|53858|Krishna|",
+"O|Anissa Oviedo|MA|19457|Seiberling|",
+"O|Mitzi A Payan|MA|19458|Kim,Fuller,Derakhshan|",
+"O|Cecelia Vasquez|MA|19456|Tubbs|",
+"O|Bernie M|Surgery scheduler|28407|Crawley,Seiberling,Simental|",
+"O|Ruth B. R.|Surgery scheduler|28429|Krishna,Smith,Kim|",
+"O|Genevieve E|Surgery scheduler|28409|Church,Fuller,Derakhshan|",
+"O|Admin cubicle|Station|24898||Clem R, purchasing agent",
+"O|Dr. Church|Provider|28417||Do not transfer calls",
+"O|Dr. Crawley|Provider|28405||Do not transfer calls",
+"O|Dr. Krishna|Provider|28403||Do not transfer calls",
+"O|Dr. Seiberling|Provider|28419||Do not transfer calls",
+"O|Jill Tubbs|NP|28418||Do not transfer calls",
+"O|Jodi Datema|SLP|22325||",
+"O|Rona Sung|SLP|||No extension listed",
+"O|Christina Liem|SLP|28489||",
+"O|Sinus/facial plastics MA stations|Station|28416,28497,28415||",
+"O|Break room|Room|28420||",
+"O|Minor room|Room|28422||",
+"H|Clinic appointments|Line|951-486-4940||",
+"H|Doctors’ room|Room|951-486-5169||No patients",
+"H|Clinic fax|Fax|951-486-5150||",
+"H|Audiology|Line|951-486-5180||",
+"A|Central registration|Dept|33139||",
+"A|HR|Dept|14001||",
+"A|Medical records|Dept|14191||",
+"A|Help desk|Dept|48889||",
+"A|Tina Noble Macomber|Practice administrator|87884||",
+"A|Korina Lopez|Academic manager|19820||",
+"A|Vivian Soliz|Residency coordinator|88558||",
+"A|Julie Smith|Special assistant to the chair|44435||",
+"A|Sellene Pomier|Project specialist, sr|15415||",
+"A|Cynthia Greber|Administrative liaison|44368,88558||"
+];
+const KEY="ent-directory-v1";
+const SEED=RAW.map((s,i)=>{const[l,n,r,x,p,o]=s.split("|");return{id:i+1,l,n,r,x:x?x.split(","):[],p:p?p.split(","):[],note:o||""}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 -]/g," ").replace(/\s+/g," ").trim();
+const last=s=>norm(s).split(" ").pop();
+const isProv=r=>/^(Provider|PA|NP)\b/.test(r);
+const csv=s=>s.split(",").map(v=>v.trim()).filter(Boolean);
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(people))}catch(e){toast("Changes kept for this session only")}}
+let people=load()||SEED,loc="",edit=false;
+const provKeys=()=>[...new Set(people.flatMap(p=>p.p))].sort();
+const hay=p=>norm([p.n,p.r,LOC[p.l]?.[0],p.x.join(" "),p.p.join(" "),p.note].join(" "));
+const nameHay=p=>norm(p.n+" "+p.r);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function hl(s,toks){let o=esc(s);toks.forEach(t=>{if(t.length>1)o=o.replace(new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return o}
+const xs=p=>p.x.map(x=>`<button class="x" data-copy="${esc(x)}" title="Copy">${esc(x)}</button>`).join("");
+function personCard(p,toks){
+  const pk=isProv(p.r)?provKeys().find(k=>last(k)===last(p.n)):null;
+  const chips=p.p.map(k=>`<button class="chip pv" data-q="${esc(k)}">${esc(k)}</button>`).join("");
+  return `<article class="card"><div class="top"><div><h3>${hl(p.n,toks)}</h3><div class="role">${hl(p.r,toks)} · ${esc(LOC[p.l][0])}</div></div><div class="ext">${xs(p)}</div></div>
+  ${chips?`<div class="row"><span class="lbl">Supports</span>${chips}</div>`:""}
+  ${pk?`<div class="row"><button class="chip pv" data-q="${esc(pk)}">View ${esc(pk)}’s medical assistants</button></div>`:""}
+  ${p.note?`<div class="note">${esc(p.note)}</div>`:""}
+  <button class="btn ed" data-edit="${p.id}">Edit</button></article>`}
+function provCard(k){
+  const mas=people.filter(p=>p.p.includes(k));
+  const self=people.find(p=>isProv(p.r)&&last(p.n)===last(k));
+  const rows=mas.map(m=>`<div class="ma"><div>${esc(m.n)}<small>${esc(m.r)} · ${esc(LOC[m.l][0])}</small></div><div class="ext">${xs(m)}</div></div>`).join("");
+  return `<article class="card prov"><div class="top"><div><h3>${esc(k)}</h3><div class="role">${mas.length} staff cover this provider</div></div><div class="ext">${self?xs(self):""}</div></div>${self?.note?`<div class="note">${esc(self.note)}</div>`:""}${rows}</article>`}
+function render(){
+  const q=$("#q").value,toks=norm(q).split(" ").filter(t=>t&&t!=="dr");
+  let html="",n=0;
+  if(!toks.length&&!loc){
+    html=`<p class="meta">Browse by provider</p><div class="chips">${provKeys().map(k=>`<button class="chip pv" data-q="${esc(k)}">${esc(k)}</button>`).join("")}</div>`;
+  }else{
+    const pc=toks.length?provKeys().filter(k=>{const h=norm(k);return toks.every(t=>h.includes(t))}):[];
+    const list=people.filter(p=>(!loc||p.l===loc)&&toks.every(t=>hay(p).includes(t))&&(!toks.length||toks.every(t=>nameHay(p).includes(t))||!pc.length));
+    list.sort((a,b)=>{const s=p=>toks.length&&nameHay(p).startsWith(toks[0])?0:1;return s(a)-s(b)||a.n.localeCompare(b.n)});
+    html=pc.map(provCard).join("")+list.map(p=>personCard(p,toks)).join("");
+    n=pc.length+list.length;
+    if(loc&&!toks.length){const L=LOC[loc];html=`<div class="card"><h3>${esc(L[0])}</h3><div class="role">${esc([L[1],L[2]&&"Main "+L[2],L[3]&&"Fax "+L[3]].filter(Boolean).join(" · "))}</div></div>`+html}
+    if(!n)html=`<div class="empty">No match for “${esc(q)}”. Try a last name, a role, or an extension.</div>`;
+    else html=`<p class="meta">${n} result${n>1?"s":""}</p>`+html;
+  }
+  $("#out").innerHTML=html;
+  $("#stat").textContent=`${people.length} entries · ${provKeys().length} providers`;
+}
+function locs(){$("#locs").innerHTML=Object.entries(LOC).map(([k,v])=>`<button class="chip ${loc===k?"on":""}" data-loc="${k}" aria-pressed="${loc===k}">${esc(v[0])}</button>`).join("")}
+function form(p){
+  const o=Object.entries(LOC).map(([k,v])=>`<option value="${k}" ${p.l===k?"selected":""}>${esc(v[0])}</option>`).join("");
+  $("#dbody").innerHTML=`<form id="f" method="dialog"><h3>${p.id?"Edit person":"Add person"}</h3>
+  <label for="fn">Name</label><input id="fn" required value="${esc(p.n||"")}">
+  <label for="fr">Role (MA, PSR, Provider…)</label><input id="fr" value="${esc(p.r||"MA")}">
+  <label for="fl">Location</label><select id="fl">${o}</select>
+  <label for="fx">Extensions (comma separated)</label><input id="fx" value="${esc((p.x||[]).join(", "))}">
+  <label for="fp">Providers supported (comma separated)</label><input id="fp" value="${esc((p.p||[]).join(", "))}" list="pl">
+  <datalist id="pl">${provKeys().map(k=>`<option value="${esc(k)}">`).join("")}</datalist>
+  <label for="fo">Note</label><input id="fo" value="${esc(p.note||"")}">
+  <div class="act">${p.id?'<button type="button" class="btn danger" id="rm">Remove</button>':""}<button type="button" class="btn" id="cx">Cancel</button><button class="btn pri" id="sv">Save</button></div></form>`;
+  $("#dlg").showModal();
+  $("#cx").onclick=()=>$("#dlg").close();
+  if(p.id)$("#rm").onclick=()=>{people=people.filter(x=>x.id!==p.id);save();$("#dlg").close();render();toast("Removed")};
+  $("#f").onsubmit=e=>{e.preventDefault();
+    const d={id:p.id||Math.max(0,...people.map(x=>x.id))+1,n:$("#fn").value.trim(),r:$("#fr").value.trim(),l:$("#fl").value,x:csv($("#fx").value),p:csv($("#fp").value),note:$("#fo").value.trim()};
+    people=p.id?people.map(x=>x.id===p.id?d:x):[...people,d];save();$("#dlg").close();render();toast("Saved")};
+}
+function dataDlg(){
+  $("#dbody").innerHTML=`<h3>Backup / restore</h3><p class="sub">Copy this text to back up or share the directory. Paste a saved copy here and choose Load to restore it.</p>
+  <textarea id="ta" spellcheck="false" aria-label="Directory data">${esc(JSON.stringify(people,null,1))}</textarea>
+  <div class="act"><button class="btn danger" id="rs">Reset to original sheet</button><button class="btn" id="cp">Copy</button><button class="btn pri" id="ld">Load</button><button class="btn" id="cx">Close</button></div>`;
+  $("#dlg").showModal();
+  $("#cx").onclick=()=>$("#dlg").close();
+  $("#cp").onclick=()=>{const t=$("#ta");t.select();(navigator.clipboard?.writeText(t.value)||Promise.reject()).then(()=>toast("Copied"),()=>{document.execCommand("copy");toast("Copied")})};
+  $("#ld").onclick=()=>{try{const v=JSON.parse($("#ta").value);if(!Array.isArray(v)||v.some(x=>!x.n||!LOC[x.l]))throw 0;people=v.map((x,i)=>({id:x.id||i+1,n:x.n,r:x.r||"",l:x.l,x:x.x||[],p:x.p||[],note:x.note||""}));save();$("#dlg").close();render();toast("Loaded")}catch(e){toast("That data isn’t valid")}};
+  $("#rs").onclick=()=>{if($("#rs").dataset.s){people=SEED;save();$("#dlg").close();render();toast("Reset")}else{$("#rs").dataset.s=1;$("#rs").textContent="Tap again to confirm"}};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.q!==undefined){$("#q").value=b.dataset.q;loc="";locs();render();scrollTo({top:0})}
+  else if(b.dataset.loc){loc=loc===b.dataset.loc?"":b.dataset.loc;locs();render()}
+  else if(b.dataset.copy){const v=b.dataset.copy;(navigator.clipboard?.writeText(v)||Promise.reject()).then(()=>toast("Copied "+v),()=>toast(v))}
+  else if(b.dataset.edit)form(people.find(p=>p.id==b.dataset.edit));
+});
+$("#q").addEventListener("input",render);
+$("#add").onclick=()=>form({l:loc||"F"});
+$("#dat").onclick=dataDlg;
+$("#tg").onclick=()=>{edit=!edit;document.body.classList.toggle("edit",edit);$("#tg").setAttribute("aria-pressed",edit);$("#tg").textContent=edit?"Done editing":"Edit mode"};
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")&&!$("#dlg").open){e.preventDefault();$("#q").focus()}});
+locs();render();
+</script>
+</body>
+</html>
