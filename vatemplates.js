@@ -1019,12 +1019,13 @@ window.BUILT_IN_TEMPLATES = [
     "body": "PROCEDURE NOTE\n\nName: [___]\nMRN: [___]\nDate of Procedure: [___]\nSurgeon(s): [___]\nAnesthesia: [topical anesthesia / local / procedural sedation]\n\nPre-operative Diagnosis: [Acute otitis media / Chronic otitis media with effusion / Recurrent otitis media], [L/R/bilateral]\nPost-operative Diagnosis: same\n\nProcedure Performed: Myringotomy with pressure equalization tube placement, [L/R/bilateral]\n\nProcedure Details:\nRisks and benefits were discussed with the patient and/or guardian, including bleeding, infection, persistent perforation, otorrhea, early tube extrusion, and need for further procedure. Written and verbal informed consent were obtained. A time out was performed. The patient's head was turned, an ear speculum was inserted, and obstructing cerumen was gently removed under the operating microscope. The tympanic membrane appeared [erythematous/bulging/retracted with effusion]: [___]. Topical anesthesia was obtained using phenol / 1% lidocaine with epinephrine / other: [___]. A posteroinferior myringotomy was fashioned with a myringotomy blade, the middle ear was suctioned, culture obtained and sent: [___], and a Armstrong/Paparella/other [___] pressure equalization tube was placed. Ototopical drops were instilled and a cotton ball was placed in the external auditory canal. [Procedure repeated for contralateral ear as indicated.] The patient tolerated the procedure well.\n\nSpecimens Removed: [Middle ear fluid culture, if sent]\nEstimated Blood Loss: Minimal\nDrains or Packs: Cotton ball in [L/R/bilateral] EAC\nComplications: None\nCondition: Stable"
   },
   {
-    "id": "transtympanic-injection-procedure",
+    "id": "transtympanic-intratypmanic-injection-procedure",
     "shorthand": ".TTINJECTION",
-    "title": "Transtympanic Steroid Injection — Procedure Note",
+    "title": "Transtympanic Intratypmanic Steroid Injection — Procedure Note",
     "noteType": "Procedure Note",
     "subspecialty": "Otology",
     "tags": [
+      "intratypmanic",
       "transtympanic",
       "steroid injection",
       "dexamethasone",
