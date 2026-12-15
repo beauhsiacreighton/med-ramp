@@ -80,7 +80,7 @@ textarea{min-height:200px;font:.78rem/1.4 ui-monospace,Menlo,monospace}
 <script>
 "use strict";
 // ---- Data: loc | name | role | extensions | providers supported | note ----
-const LOC={F:["Anderson St (FMO)","11370 Anderson St, Ste 2100","909-558-2824","909-558-2405"],P:["Peds ENT","197 E Caroline, Ste 1100","",""],M:["Murrieta","28078 Baxter Rd, Ste 520, Murrieta CA 92563","","951-290-6566"],R:["Riverside Surgical ENT","4646 Brockton Ave, Ste 103","","909-651-9971"],C:["Rancho Cucamonga","8599 Haven Ave, Ste 210, 91730","","909-651-4676"],O:["OTL (Orange Tree)","1895 Orange Tree Ln, Ste 102","","909-558-2003"],H:["Riverside County Regional Medical Center","","951-486-4940","951-486-5150"],A:["Central & academic","","",""]};
+const LOC={F:["Anderson St (FMO)","11370 Anderson St, Ste 2100","909-558-2824","909-558-2405"],P:["Peds ENT","197 E Caroline, Ste 1100","",""],M:["Murrieta","28078 Baxter Rd, Ste 520, Murrieta CA 92563","","951-290-6566"],R:["Riverside Surgical ENT","4646 Brockton Ave, Ste 103","","909-651-9971"],C:["Rancho Cucamonga","8599 Haven Ave, Ste 210, 91730","","909-651-4676"],O:["OTL (Orange Tree)","1895 Orange Tree Ln, Ste 102","","909-558-2003"],H:["Riverside County Regional Medical Center","","951-486-4940","951-486-5150"],A:["Central & academic","","",""],X:["Hospital & ancillary","LLUMC departments, consults, imaging, lab, OR","",""],V:["VA & outside sites","VA, SACHS, RCH","",""]};
 const RAW=[
 "F|Cindy Stangl|Section Manager|25147||",
 "F|Joel Guerra|Director|22836||",
@@ -169,9 +169,81 @@ const RAW=[
 "A|Vivian Soliz|Residency coordinator|88558||",
 "A|Julie Smith|Special assistant to the chair|44435||",
 "A|Sellene Pomier|Project specialist, sr|15415||",
-"A|Cynthia Greber|Administrative liaison|44368,88558||"
+"A|Cynthia Greber|Administrative liaison|44368,88558||",
+"X|Call from off campus|Tip|909-558-4000||Pause, option 2, pause, then the extension",
+"X|Page someone by phone|Tip|1717||Dial 1717, the pager number, then your callback number. Off campus: 909-558-1717",
+"X|Who’s on call|Tip|||smartweb.mc.llumc.edu · Amion: Llumchm",
+"X|Common ENT supplies|Tip|||Merocel in ED trauma bays works as an otowick. Nasopore in the ORs. Also check 15th floor, ED and OR",
+"X|ENT room|ENT|41519||",
+"X|Physical therapy|Therapy & rehab|45324,45234,pgr 8595||Mandy 45234",
+"X|Occupational therapy|Therapy & rehab|45189,pgr 1424||Another list shows pgr 1416",
+"X|Speech therapy|Therapy & rehab|43909,pgr 1547||",
+"X|Orthotics|Therapy & rehab|pgr 4206||",
+"X|PM&R|Therapy & rehab|44229,44230,88149,43978,87081||Miyuki 44229/44230, Sam 88149, Ivonne 43978, Floren and Florence Rehab 87081. LLU AIR 44229",
+"X|East campus therapy|Therapy & rehab|66189,62117||PT 66189, speech 62117",
+"X|Reading rooms, general|Radiology|82511,17741||82511 also weekend radiology",
+"X|Body reading room|Radiology|46051||",
+"X|Neuro reading room|Radiology|17653,17656||",
+"X|Chest reading room|Radiology|47863,47754,53246,47759||17653 also listed as chest",
+"X|CT|Radiology|17650,47613,46375,82518,46050,46051||Chest 47613, tech 46375",
+"X|MRI|Radiology|47759,47752,47755,47750,47617||Neuro 47759/47752, tech 47755/47750, cardiac 47617",
+"X|MRI under anesthesia|Radiology|50131,55619,51350||Anesthesia 50131, Diana Burke 55619, attending 51350",
+"X|Ultrasound|Radiology|43352,43358||Tech 43358",
+"X|X-ray and general radiology|Radiology|17635,44691||",
+"X|Nuclear medicine|Radiology|17683,87056,43252||Reading room 43252",
+"X|PET|Radiology|47397,909-747-7066||Tara Mecsann",
+"X|IR|Radiology|45060,45061,pgr 3195,48282,46355||Body 45060, neuro 48282, neuro IR Georg 46355",
+"X|Karen Henry|Radiology, IR scheduler|47821,6341||IR outpatient: Nicole 50399",
+"X|Radiology front desk|Radiology|17644,17227||17644 prints CDs. CD burning 17232",
+"X|Lab|Lab & pathology|43170,43290||43170 for specimen questions. Chemistry 48634, PCR 48644",
+"X|Microbiology|Lab & pathology|86040,86043||TB/mycology 86043",
+"X|Blood bank|Lab & pathology|45346||",
+"X|Pathology|Lab & pathology|44398,17853,pgr 4491||Surgical path 44398, frozen section 17853, resident pass-around pgr 4491",
+"X|Lab send-out|Lab & pathology|46161,46133||East campus lab 66650/41989",
+"X|Main ED|ED|42828,17795,50651||Doc box 17233, rooming TL 5008, attending 48839/45306, tele ED 50654",
+"X|Peds ED|ED|16437||",
+"X|ED case management|Case mgmt & social work|87141||Weekend CM 6226, 15004, 14863 (pass-around pgr 6226)",
+"X|Social work, weekend and evening|Case mgmt & social work|pgr 1311,53912,54179||After hours: Steven McCraw pgr 3554",
+"X|Patient placement|Case mgmt & social work|87554,87511||Transfer center 43915",
+"X|Main OR|OR & periop|44410||",
+"X|SH OR and preop|OR & periop|57088,57078||",
+"X|OSC OR|OR & periop|22862||",
+"X|CH OR front desk|OR & periop|44442||Scopes",
+"X|EC OR|OR & periop|62653||",
+"X|MC preop|OR & periop|17928,17203,17934||Peds preop 55677",
+"X|OR scheduler|OR & periop|55620||",
+"X|PACU|OR & periop|42231,88200||Peds PACU 88200",
+"X|Anesthesiology and NORA|OR & periop|50131,50147,44410,51352,55619||",
+"X|WAMO|OR & periop|pgr 9288,16883||",
+"X|Central supply|OR & periop|42215,41330||41330 for instruments",
+"X|Pharmacy|Pharmacy|43681,43683,42234,50783,51155,pgr 8957||Inpatient 43681/43683/42234, outpatient 50783, ED 51155. Discharge pharm Lauri 51375, transitions Oanh pgr 8455",
+"X|Interpreters|Language|42445,15888,pgr 3715||Language line 888-841-1461",
+"X|ACS|Consult service|pgr 1890,51165,55143,55144||",
+"X|Cardiology|Consult service|44383,1732,81488||Cards consult 1732, EP NP Teresa 81488 or 314-560-5981",
+"X|Echo|Consult service|42455,42699,42414,42474,42603||Reading room 42474, TEE and stress 42603",
+"X|GI|Consult service|45884,81524,46117||Scheduler 45884, MD lab 81524, fellow pgr 3195",
+"X|ID|Consult service|81025,43667||",
+"X|Pulmonary and bronch|Consult service|pgr 3955,55002,pgr 0025||Bronch team 55002, pgr 0025 weekends and after hours",
+"X|Nephrology, acute|Consult service|pgr 9029||",
+"X|Neurology and neurosurgery|Consult service|6190,51227,87357,9767,9170,52062||General neuro 6190/51227, NSGY library 87357, adult 9767, peds 9170, NMCCS 52062",
+"X|Oncology and palliative|Consult service|41152,87196,51302||Cancer center 51302",
+"X|PICC and VAT|Consult service|51037,51041,pgr 5111,42543,42436||",
+"X|Hospitalist and MOD|Consult service|pgr 9868,pgr 4130||MOD dealer pgr 4130",
+"X|Other services|Consult service|88097,46202,66115,17334,pgr 6929,3680||HBO 88097/46202, epidemiology 66115, dietician 17334, TPN/tube feeds pgr 6929, discharge RT 3680 or 909-712-3397",
+"X|MICU|Units & ICUs|50027,50012,50026||Black 50027/50012, yellow 50026",
+"X|SICU, CTICU, CCU|Units & ICUs|52077,53097,87856||SICU 52077, CTICU 53097, CCU workroom 87856",
+"X|PICU fellow|Units & ICUs|59279||",
+"X|Floor 15A|Units & ICUs|17215||MC units are 443XX. SH 2100 is 57054",
+"X|Libraries|Admin & IT|43384,49794||Gen surg 43384, ortho 49794",
+"X|Help desk|Admin & IT|48889,48611||MC 48889, LLU 48611",
+"X|Other contacts|Admin & IT|9097123397||Legal 951-317-9001/909-226-1451. Patient experience Jennifer McDonald 626-524-6510. 9200 fax 909-558-0392",
+"V|VA SICU|VA|6614||Resident pass-around phone",
+"V|VA OR and preop|VA|x6066,x2494,x2374,x2379||OR charge x6066, preop x2494, short stay x2374, SSU x2379",
+"V|VA IR, pharmacy, discharge|VA|x2245,x2650,825-7084||IR x2245, discharge planner x2650, pharmacy 825-7084 x1023",
+"V|SACHS|Outside site|x37375,909-382-7100||Discharge clinic x37375",
+"V|RCH hospitalist|Outside site|657-529-7168||"
 ];
-const KEY="ent-directory-v1";
+const KEY="ent-directory-v2";
 const SEED=RAW.map((s,i)=>{const[l,n,r,x,p,o]=s.split("|");return{id:i+1,l,n,r,x:x?x.split(","):[],p:p?p.split(","):[],note:o||""}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -187,7 +259,7 @@ const hay=p=>norm([p.n,p.r,LOC[p.l]?.[0],p.x.join(" "),p.p.join(" "),p.note].joi
 const nameHay=p=>norm(p.n+" "+p.r);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
 function hl(s,toks){let o=esc(s);toks.forEach(t=>{if(t.length>1)o=o.replace(new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return o}
-const xs=p=>p.x.map(x=>`<button class="x" data-copy="${esc(x)}" title="Copy">${esc(x)}</button>`).join("");
+const xs=p=>p.x.map(x=>`<button class="x" data-copy="${esc(x.replace(/^(pgr|x)\s*/i,""))}" title="Copy">${esc(x)}</button>`).join("");
 function personCard(p,toks){
   const pk=isProv(p.r)?provKeys().find(k=>last(k)===last(p.n)):null;
   const chips=p.p.map(k=>`<button class="chip pv" data-q="${esc(k)}">${esc(k)}</button>`).join("");
